@@ -1,5 +1,7 @@
 # API Test Automation: FakeRestAPI (Authors & Books)
 
+[![API tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/api-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/api-tests.yml)
+
 Automated API tests for the public demo API [FakeRestAPI](https://fakerestapi.azurewebsites.net/index.html),
 written in **Python + pytest**. The scope is the **Authors** and **Books** resources: happy paths,
 edge cases and negative cases (not an exhaustive suite).
@@ -93,6 +95,11 @@ allure open allure-report
 Tests are grouped by feature (Authors / Books) and story (Create, Get, Update, Delete).
 Every HTTP request is a step with the request and response attached.
 
+## CI
+
+[`.github/workflows/api-tests.yml`](../.github/workflows/api-tests.yml) runs on every push and pull request
+that changes `api-tests/`, and on demand: ruff, the tests, then the Allure report as an artifact of the run.
+
 ## Good practices used
 
 - **API Object Model**: tests say *what* (`get_author(1)`), clients know *how* (URL, headers).
@@ -106,11 +113,18 @@ Every HTTP request is a step with the request and response attached.
 - **Fail fast configuration**: a missing or invalid setting stops the run at start-up.
 - **Expected behaviour is documented**: every test that reports a bug says what is expected and
   whether that comes from Swagger or from a REST convention (an assumption).
+- **Known bugs are strict xfails**: the run stays green, the bugs stay visible, and a fix is noticed.
 
 ## Findings: bugs in the API
 
-The tests check the **expected** behaviour, so these fail on purpose. The API is a fake one and
-saves nothing, which explains most of them.
+The tests check the **expected** behaviour, so these tests fail. The API is a fake one and saves
+nothing, which explains most of them.
+
+They are marked as **known bugs** (`@known_bug(...)` in `helpers/markers.py`, a strict `xfail`): a run
+reports them as `XFAIL` with the reason and stays green, so CI shows a real regression instead of
+being always red. If a bug is fixed, its test passes and is reported as a failure (`XPASS`, strict),
+a reminder to remove the marker. Only the failed status check counts as the bug: any other error,
+such as no connection, still fails the run.
 
 | Request | Expected | Actual | Basis |
 |---|---|---|---|
@@ -120,7 +134,7 @@ saves nothing, which explains most of them.
 | PUT on an id that does not exist | 404 | 200 | REST convention |
 | DELETE on an id that does not exist | 404 | 200 | REST convention |
 
-Each applies to both Authors and Books (10 tests).
+Each applies to both Authors and Books (10 tests). Expected result of a full run: `48 passed, 10 xfailed`.
 
 Not tested on purpose: PUT with a different id in the URL and in the body. Swagger does not say
 whether changing an id is allowed, so the expected result is unclear until the requirement is clarified.

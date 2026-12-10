@@ -5,7 +5,7 @@ import pytest
 
 from clients import BooksClient
 from data import BookFactory
-from helpers import assert_status
+from helpers import assert_status, known_bug
 from models import Book
 
 # Markers for every test in this file: pytest group + where it appears in the Allure report.
@@ -34,6 +34,7 @@ def test_update_book_with_invalid_id(books_client: BooksClient, new_book: Book):
 
 
 @pytest.mark.negative
+@known_bug("returns 200 for a missing book, expected 404")
 def test_update_book_that_does_not_exist(books_client: BooksClient, new_book: Book):
     """Expected: 404, there is nothing to update.
     Assumption: REST convention, not written in Swagger.

@@ -8,7 +8,7 @@ import allure
 import pytest
 
 from clients import BooksClient
-from helpers import assert_status
+from helpers import assert_status, known_bug
 from models import Book
 
 # Markers for every test in this file: pytest group + where it appears in the Allure report.
@@ -63,6 +63,7 @@ def test_create_book_with_wrong_field_type(
 
 
 @pytest.mark.negative
+@known_bug("returns 200 for a duplicate id, expected 409")
 def test_create_book_with_existing_id(books_client: BooksClient, existing_book: Book):
     """Expected: 409 Conflict, ids must be unique.
     Assumption: REST convention, not written in Swagger.
@@ -73,6 +74,7 @@ def test_create_book_with_existing_id(books_client: BooksClient, existing_book: 
 
 
 @pytest.mark.negative
+@known_bug("returns 200 for an empty body, expected 400")
 def test_create_book_with_empty_body(books_client: BooksClient):
     """Expected: 400, id, pageCount and publishDate are required.
     Source: Swagger marks them as not nullable (it does not list "required" fields).
@@ -83,6 +85,7 @@ def test_create_book_with_empty_body(books_client: BooksClient):
 
 
 @pytest.mark.negative
+@known_bug("returns 200 for an unknown field, expected 400")
 def test_create_book_with_unknown_field(books_client: BooksClient, new_book: Book):
     """Expected: 400, unknown fields are not allowed.
     Source: Swagger says additionalProperties: false.

@@ -1,5 +1,7 @@
 # Sauce Demo UI tests
 
+[![UI tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/ui-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/ui-tests.yml)
+
 UI test automation for [saucedemo.com](https://www.saucedemo.com/) (a demo shop built for testing),
 written in **Python** with **Playwright** and **pytest**, using the Page Object Model.
 
@@ -88,6 +90,12 @@ allure serve allure-results
 # open one trace on its own
 playwright show-trace test-results/<test>/trace.zip
 ```
+
+## CI
+
+[`.github/workflows/ui-tests.yml`](../.github/workflows/ui-tests.yml) runs on every push and pull request
+that changes `ui-tests/`, and on demand: ruff, the tests in parallel on Chromium, then the Allure report
+(and the traces of failed tests) as artifacts of the run.
 
 ## Project structure
 

@@ -10,7 +10,7 @@ import pytest
 from clients import AuthorsClient
 from data.edge_cases import EDGE_CASE_NAMES
 from data.factories import INT32_MAX
-from helpers import assert_status
+from helpers import assert_status, known_bug
 from models import Author
 
 # Markers for every test in this file: pytest group + where it appears in the Allure report.
@@ -71,6 +71,7 @@ def test_create_author_with_invalid_id_type(
 
 
 @pytest.mark.negative
+@known_bug("returns 200 for a duplicate id, expected 409")
 def test_create_author_with_existing_id(authors_client: AuthorsClient, existing_author: Author):
     """Expected: 409 Conflict, ids must be unique.
     Assumption: REST convention, not written in Swagger.
@@ -83,6 +84,7 @@ def test_create_author_with_existing_id(authors_client: AuthorsClient, existing_
 
 
 @pytest.mark.negative
+@known_bug("returns 200 for an empty body, expected 400")
 def test_create_author_with_empty_body(authors_client: AuthorsClient):
     """Expected: 400, id and idBook are required.
     Source: Swagger marks them as not nullable (it does not list "required" fields).
@@ -93,6 +95,7 @@ def test_create_author_with_empty_body(authors_client: AuthorsClient):
 
 
 @pytest.mark.negative
+@known_bug("returns 200 for an unknown field, expected 400")
 def test_create_author_with_unknown_field(authors_client: AuthorsClient, new_author: Author):
     """Expected: 400, unknown fields are not allowed.
     Source: Swagger says additionalProperties: false.

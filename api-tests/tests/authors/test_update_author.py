@@ -5,7 +5,7 @@ import pytest
 
 from clients import AuthorsClient
 from data import AuthorFactory
-from helpers import assert_status
+from helpers import assert_status, known_bug
 from models import Author
 
 # Markers for every test in this file: pytest group + where it appears in the Allure report.
@@ -34,6 +34,7 @@ def test_update_author_with_invalid_id(authors_client: AuthorsClient, new_author
 
 
 @pytest.mark.negative
+@known_bug("returns 200 for a missing author, expected 404")
 def test_update_author_that_does_not_exist(authors_client: AuthorsClient, new_author: Author):
     """Expected: 404, there is nothing to update.
     Assumption: REST convention, not written in Swagger.
