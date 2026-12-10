@@ -1,6 +1,6 @@
 # Sauce Demo UI tests
 
-[![UI tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/ui-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/ui-tests.yml)
+[![Python UI tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/python-ui-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/python-ui-tests.yml)
 
 UI test automation for [saucedemo.com](https://www.saucedemo.com/) (a demo shop built for testing),
 written in **Python** with **Playwright** and **pytest**, using the Page Object Model.
@@ -21,7 +21,7 @@ login, product list, cart and checkout. The goal is a clean, realistic framework
 
 ## Setup
 
-Python 3.12 or newer (developed on 3.13). From this folder (`ui-tests/`):
+Python 3.12 or newer (developed on 3.13). From this folder (`python/ui-tests/`):
 
 ```bash
 # 1. Create and activate a virtual environment
@@ -93,8 +93,8 @@ playwright show-trace test-results/<test>/trace.zip
 
 ## CI
 
-[`.github/workflows/ui-tests.yml`](../.github/workflows/ui-tests.yml) runs on every push and pull request
-that changes `ui-tests/`, and on demand: ruff, the tests in parallel on Chromium, then the Allure report
+[`.github/workflows/python-ui-tests.yml`](../../.github/workflows/python-ui-tests.yml) runs on every push and pull request
+that changes `python/ui-tests/`, and on demand: ruff, the tests in parallel on Chromium, then the Allure report
 (and the traces of failed tests) as artifacts of the run.
 
 ## Project structure

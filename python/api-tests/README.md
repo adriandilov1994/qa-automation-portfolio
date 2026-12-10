@@ -1,6 +1,6 @@
 # API Test Automation: FakeRestAPI (Authors & Books)
 
-[![API tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/api-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/api-tests.yml)
+[![Python API tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/python-api-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/python-api-tests.yml)
 
 Automated API tests for the public demo API [FakeRestAPI](https://fakerestapi.azurewebsites.net/index.html),
 written in **Python + pytest**. The scope is the **Authors** and **Books** resources: happy paths,
@@ -97,8 +97,8 @@ Every HTTP request is a step with the request and response attached.
 
 ## CI
 
-[`.github/workflows/api-tests.yml`](../.github/workflows/api-tests.yml) runs on every push and pull request
-that changes `api-tests/`, and on demand: ruff, the tests, then the Allure report as an artifact of the run.
+[`.github/workflows/python-api-tests.yml`](../../.github/workflows/python-api-tests.yml) runs on every push and pull request
+that changes `python/api-tests/`, and on demand: ruff, the tests, then the Allure report as an artifact of the run.
 
 ## Good practices used
 

@@ -1,7 +1,7 @@
 {
-    // Opens both projects side by side; each one uses its own .venv (see its .vscode/settings.json).
+    // Opens the projects side by side; each Python project uses its own .venv (see its .vscode/settings.json).
     "folders": [
-        { "name": "api-tests", "path": "api-tests" },
-        { "name": "ui-tests", "path": "ui-tests" }
+        { "name": "python/api-tests", "path": "python/api-tests" },
+        { "name": "python/ui-tests", "path": "python/ui-tests" }
     ]
 }

@@ -1,12 +1,12 @@
-# Runs the UI tests (ui-tests/) on every push and pull request that changes them, and on demand.
-name: UI tests
+# Runs the Python UI tests (python/ui-tests/) on every push and pull request that changes them, and on demand.
+name: Python UI tests
 
 on:
   push:
     branches: [main]
-    paths: ["ui-tests/**", ".github/workflows/ui-tests.yml"]
+    paths: ["python/ui-tests/**", ".github/workflows/python-ui-tests.yml"]
   pull_request:
-    paths: ["ui-tests/**", ".github/workflows/ui-tests.yml"]
+    paths: ["python/ui-tests/**", ".github/workflows/python-ui-tests.yml"]
   workflow_dispatch: # "Run workflow" button in the Actions tab
 
 # A newer push to the same branch cancels the run that is still going.
@@ -18,12 +18,12 @@ permissions:
   contents: read
 
 jobs:
-  ui-tests:
+  python-ui-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: ui-tests
+        working-directory: python/ui-tests
 
     steps:
       - uses: actions/checkout@v7
@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: ui-tests/requirements.txt
+          cache-dependency-path: python/ui-tests/requirements.txt
 
       - name: Install dependencies and Chromium
         run: |
@@ -58,14 +58,14 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: ui-allure-report
-          path: ui-tests/allure-report
+          name: python-ui-allure-report
+          path: python/ui-tests/allure-report
           retention-days: 14
 
       - name: Upload the Playwright traces of failed tests
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: ui-playwright-traces
-          path: ui-tests/test-results
+          name: python-ui-playwright-traces
+          path: python/ui-tests/test-results
           retention-days: 14
