@@ -1,0 +1,7 @@
+{
+    // Opens both projects side by side; each one uses its own .venv (see its .vscode/settings.json).
+    "folders": [
+        { "name": "api-tests", "path": "api-tests" },
+        { "name": "ui-tests", "path": "ui-tests" }
+    ]
+}

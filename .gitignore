@@ -1,0 +1,4 @@
+# Each project has its own .gitignore; this one only covers files created at the repository root.
+/.venv/
+/.vscode/
+__pycache__/

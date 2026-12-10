@@ -1,0 +1,17 @@
+# Virtual environment: recreated from requirements.txt
+.venv/
+
+# Local settings and secrets
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Test reports (generated on every run)
+allure-results/
+allure-report/

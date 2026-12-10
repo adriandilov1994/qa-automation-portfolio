@@ -1,0 +1,10 @@
+# Dependencies of the test suite, pinned to exact versions.
+# Install with:  pip install -r requirements.txt
+# Then download the browsers once:  playwright install
+playwright==1.65.3          # Browser automation library
+pytest==9.2.0               # Test runner
+pytest-playwright==0.10.0   # Official pytest plugin: page/context fixtures, --browser, --tracing, --base-url
+pytest-xdist==3.8.0         # Parallel run: pytest -n auto
+allure-pytest==2.16.2       # Writes results for the Allure report (allure-results/)
+python-dotenv==1.2.4        # Loads settings from .env
+ruff==0.17.6                # Linter and formatter (development only)

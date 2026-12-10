@@ -1,0 +1,27 @@
+# Ruff configuration: linter (ruff check) and formatter (ruff format).
+# Docs: https://docs.astral.sh/ruff/
+
+target-version = "py313"
+line-length = 100
+exclude = [".venv", "allure-results", "allure-report"]
+
+[lint]
+# Rule groups we turn on:
+#   E, W  - pycodestyle: basic style errors and warnings
+#   F     - pyflakes: unused imports, undefined names, real bugs
+#   I     - isort: sorted and grouped imports
+#   B     - flake8-bugbear: common bug patterns
+#   UP    - pyupgrade: modern Python syntax for our version
+#   PT    - flake8-pytest-style: pytest best practices
+#   N     - pep8-naming: naming conventions
+#   SIM   - flake8-simplify: simpler equivalent code
+#   ANN   - flake8-annotations: require type hints
+select = ["E", "W", "F", "I", "B", "UP", "PT", "N", "SIM", "ANN"]
+
+[lint.per-file-ignores]
+# Tests and fixtures don't need return type hints on every function.
+"tests/**" = ["ANN201"]
+"**/conftest.py" = ["ANN201"]
+
+[format]
+quote-style = "double"

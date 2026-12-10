@@ -1,0 +1,12 @@
+# Ruff: linter (ruff check .) and formatter (ruff format .). Docs: https://docs.astral.sh/ruff/
+target-version = "py312"
+line-length = 120
+exclude = [".venv"]
+
+[lint]
+# E,W style | F real bugs | I imports | B bug patterns | UP modern syntax
+# PT pytest style | N naming | SIM simpler code | ANN type hints
+select = ["E", "W", "F", "I", "B", "UP", "PT", "N", "SIM", "ANN"]
+
+[lint.per-file-ignores]
+"tests/**" = ["ANN201"]

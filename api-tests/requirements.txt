@@ -1,0 +1,18 @@
+# Direct dependencies of the project, pinned to exact versions.
+# Install with:  pip install -r requirements.txt
+
+# --- HTTP and data ---
+requests==2.34.2          # HTTP client used by our API clients
+pydantic==2.14.4          # Response/request models with validation
+python-dotenv==1.2.4      # Loads settings from .env files
+
+# --- Test data ---
+Faker==40.69.0            # Generates realistic random test data
+
+# --- Test runner and plugins ---
+pytest==9.2.0             # Test framework
+pytest-xdist==3.8.0       # Runs tests in parallel (-n auto)
+allure-pytest==2.16.2     # Writes Allure report results
+
+# --- Code quality ---
+ruff==0.17.6              # Linter and formatter
