@@ -1,0 +1,11 @@
+# Build output, test results and the report
+target/
+allure-report/
+
+# Local settings (template: .env.example)
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
