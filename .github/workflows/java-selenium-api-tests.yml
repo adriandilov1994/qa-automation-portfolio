@@ -1,0 +1,56 @@
+# Runs the Java API tests (java-selenium/api-tests/) on every push and pull request that changes them, and on demand.
+name: Java API tests
+
+on:
+  push:
+    branches: [main]
+    paths: ["java-selenium/api-tests/**", ".github/workflows/java-selenium-api-tests.yml"]
+  pull_request:
+    paths: ["java-selenium/api-tests/**", ".github/workflows/java-selenium-api-tests.yml"]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+# A newer push to the same branch cancels the run that is still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  java-api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: java-selenium/api-tests
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: java-selenium/api-tests/pom.xml
+
+      - name: Formatting check
+        run: mvn -B -ntp spotless:check
+
+      - name: Run the tests
+        # Settings come from src/test/resources/environments/dev.properties (committed, no secrets); 4 tests in parallel.
+        # The 10 known API bugs are reported as skipped ("BUG: ..."), so they keep the run green and stay visible.
+        run: mvn -B -ntp test
+
+      - name: Build the Allure report
+        if: ${{ !cancelled() }}
+        run: npx --yes allure@3.34.1 generate target/allure-results -o allure-report
+
+      - name: Upload the Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: java-api-allure-report
+          path: java-selenium/api-tests/allure-report
+          retention-days: 14
