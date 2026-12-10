@@ -11,6 +11,7 @@ Every project is a complete, standalone framework with its own dependencies, con
 |---|---|---|---|
 | Python | [python/api-tests](python/api-tests/) | requests, pydantic, Faker, pytest, Allure | [![Python API tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/python-api-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/python-api-tests.yml) |
 | Python | [python/ui-tests](python/ui-tests/) | Playwright, pytest-playwright, Allure | [![Python UI tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/python-ui-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/python-ui-tests.yml) |
+| TypeScript | [typescript-cypress/api-tests](typescript-cypress/api-tests/) | Cypress (`cy.request`), zod, Faker, Allure | [![TypeScript + Cypress API tests](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/typescript-cypress-api-tests.yml/badge.svg)](https://github.com/adriandilov1994/qa-automation-portfolio/actions/workflows/typescript-cypress-api-tests.yml) |
 
 ## What they show
 

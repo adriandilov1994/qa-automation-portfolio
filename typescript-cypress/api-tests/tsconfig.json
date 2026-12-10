@@ -1,0 +1,19 @@
+{
+  // Type checking only (npm run typecheck); Cypress compiles the specs itself.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["cypress", "node", "@cypress/grep"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["cypress/**/*.ts", "config/**/*.ts", "cypress.config.ts"]
+}

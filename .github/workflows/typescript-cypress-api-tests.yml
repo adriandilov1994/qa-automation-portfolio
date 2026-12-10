@@ -1,0 +1,67 @@
+# Runs the TypeScript + Cypress API tests (typescript-cypress/api-tests/) on every push and pull request
+# that changes them, and on demand.
+name: TypeScript + Cypress API tests
+
+on:
+  push:
+    branches: [main]
+    paths: ["typescript-cypress/api-tests/**", ".github/workflows/typescript-cypress-api-tests.yml"]
+  pull_request:
+    paths: ["typescript-cypress/api-tests/**", ".github/workflows/typescript-cypress-api-tests.yml"]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+# A newer push to the same branch cancels the run that is still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typescript-cypress-api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: typescript-cypress/api-tests
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: typescript-cypress/api-tests/package-lock.json
+
+      # The Cypress app (~500 MB) is downloaded by npm ci; keep it between runs.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('typescript-cypress/api-tests/package-lock.json') }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, format and type check
+        run: |
+          npm run lint
+          npm run typecheck
+
+      - name: Run the tests
+        # Settings come from config/environments/dev.env (committed, no secrets).
+        # The 10 known API bugs are reported as pending, so they keep the run green and stay visible.
+        run: npm test
+
+      - name: Build the Allure report
+        if: ${{ !cancelled() }}
+        run: npx allure generate allure-results -o allure-report
+
+      - name: Upload the Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: typescript-cypress-api-allure-report
+          path: typescript-cypress/api-tests/allure-report
+          retention-days: 14

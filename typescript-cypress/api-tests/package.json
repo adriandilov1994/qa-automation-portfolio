@@ -1,0 +1,36 @@
+{
+  "name": "fakerestapi-cypress-api-tests",
+  "private": true,
+  "description": "API tests for FakeRestAPI (Authors and Books) with Cypress and TypeScript",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run clean && cypress run",
+    "test:smoke": "npm run clean && cypress run --expose grepTags=@smoke,grepFilterSpecs=true",
+    "test:negative": "npm run clean && cypress run --expose grepTags=@negative,grepFilterSpecs=true",
+    "test:known-bugs": "npm run clean && cypress run --expose grepTags=@known-bug,grepFilterSpecs=true",
+    "cy:open": "cypress open --e2e --browser electron",
+    "report": "allure generate allure-results -o allure-report && allure open allure-report",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write . && eslint --fix .",
+    "typecheck": "tsc",
+    "clean": "node -e \"require('fs').rmSync('allure-results',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@cypress/grep": "^7.0.0",
+    "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
+    "@types/node": "^22.20.8",
+    "allure": "^3.34.1",
+    "allure-cypress": "^3.16.0",
+    "cypress": "^16.5.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-cypress": "^7.2.1",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "zod": "^4.6.7"
+  }
+}
