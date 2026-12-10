@@ -1,0 +1,77 @@
+# Runs the TypeScript + Cypress UI tests (typescript-cypress/ui-tests/) on every push and pull request
+# that changes them, and on demand.
+name: TypeScript + Cypress UI tests
+
+on:
+  push:
+    branches: [main]
+    paths: ["typescript-cypress/ui-tests/**", ".github/workflows/typescript-cypress-ui-tests.yml"]
+  pull_request:
+    paths: ["typescript-cypress/ui-tests/**", ".github/workflows/typescript-cypress-ui-tests.yml"]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+# A newer push to the same branch cancels the run that is still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typescript-cypress-ui-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: typescript-cypress/ui-tests
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: typescript-cypress/ui-tests/package-lock.json
+
+      # The Cypress app (~500 MB) is downloaded by npm ci; keep it between runs.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('typescript-cypress/ui-tests/package-lock.json') }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, format and type check
+        run: |
+          npm run lint
+          npm run typecheck
+
+      - name: Run the tests
+        # The demo site's settings are public (listed on its login page), so the template is used as is.
+        # Chrome is preinstalled on the GitHub runner.
+        run: |
+          cp .env.example .env
+          npm run test:chrome
+
+      - name: Build the Allure report
+        if: ${{ !cancelled() }}
+        run: npx allure generate allure-results -o allure-report
+
+      - name: Upload the Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: typescript-cypress-ui-allure-report
+          path: typescript-cypress/ui-tests/allure-report
+          retention-days: 14
+
+      - name: Upload the screenshots of failed tests
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: typescript-cypress-ui-screenshots
+          path: typescript-cypress/ui-tests/cypress/screenshots
+          retention-days: 14
